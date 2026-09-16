@@ -67,10 +67,21 @@
             opacity: 0.6;
         }
 
+        /* CAtari Studios Header Branding */
+        .brand-header {
+            font-size: 12px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--dim-text);
+            margin-bottom: 2px;
+            border-bottom: 1px dashed var(--dim-text);
+            padding-bottom: 2px;
+        }
+
         h1 {
-            margin-bottom: 8px;
-            font-size: 26px;
-            letter-spacing: 4px;
+            margin-bottom: 4px;
+            font-size: 28px;
+            letter-spacing: 6px;
         }
 
         .header-controls {
@@ -146,10 +157,18 @@
         }
 
         .menu-title {
-            font-size: 32px;
-            margin-bottom: 15px;
+            font-size: 30px;
+            margin-bottom: 4px;
             letter-spacing: 4px;
             text-align: center;
+        }
+
+        .brand-subtitle {
+            font-size: 11px;
+            color: var(--dim-text);
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
         }
 
         .btn {
@@ -188,6 +207,17 @@
         .instruction-box ul {
             list-style-type: square;
             margin-left: 18px;
+        }
+
+        /* Branding Footer Ticker */
+        .brand-footer {
+            margin-top: 8px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--dim-text);
+            text-transform: uppercase;
+            text-align: center;
+            z-index: 200;
         }
 
         .touch-controls {
@@ -260,9 +290,10 @@
 </head>
 <body data-theme="green">
 
+    <div class="brand-header">★ CAtari Studios Presents ★</div>
     <h1>PONG</h1>
     <div class="header-controls">
-        <p id="instructions">Select a game mode to start playing!</p>
+        <p id="instructions">CAtari Studios Engine initialized. Select a mode!</p>
         <button id="pauseTrigger" class="action-btn hidden" onclick="togglePause()">PAUSE (P)</button>
         <button id="inputToggle" class="action-btn" onclick="toggleInputMode()">INPUT: DESKTOP</button>
         <button id="soundToggle" class="action-btn" onclick="toggleSound()">SOUND: ON</button>
@@ -273,6 +304,7 @@
         <!-- Start Menu -->
         <div id="menu" class="overlay">
             <div class="menu-title">GAME MODE</div>
+            <div class="brand-subtitle">Powered by CAtari Studios</div>
             <button class="btn" onclick="startGame(1)">1 PLAYER</button>
             <button class="btn" onclick="startGame(2)">2 PLAYERS</button>
         </div>
@@ -280,6 +312,7 @@
         <!-- Pause Overlay -->
         <div id="pauseMenu" class="overlay hidden">
             <div class="menu-title" id="pauseTitle">GAME PAUSED</div>
+            <div class="brand-subtitle">CAtari Studios Interactive System</div>
             <div class="instruction-box">
                 <strong>CONTROLS:</strong>
                 <ul id="pauseControlDetails"></ul>
@@ -311,6 +344,8 @@
 
         <canvas id="pongCanvas" width="800" height="500"></canvas>
     </div>
+
+    <div class="brand-footer">© CAtari Studios All Rights Reserved • Retro Audio Engine Active</div>
 
     <!-- Verity Smiley Jumpscare Overlay -->
     <div id="jumpscareOverlay" class="hidden">
@@ -548,8 +583,8 @@
 
         function getThemeColors() {
             return currentTheme === "green" 
-                ? { bg: "#050b05", fg: "#22ff22" } 
-                : { bg: "#0b0800", fg: "#ffb000" };
+                ? { bg: "#050b05", fg: "#22ff22", dim: "#004400" } 
+                : { bg: "#0b0800", fg: "#ffb000", dim: "#443000" };
         }
 
         // Game Configuration
@@ -655,7 +690,7 @@
         function toggleVeritySkin() {
             isVeritySkin = !isVeritySkin;
             if (isVeritySkin) {
-                instructions.innerHTML = "♫ SYNTH-FUNK MODE ACTIVATED! ♫";
+                instructions.innerHTML = "♫ CATARI STUDIOS SYNTH-FUNK MODE ACTIVATED! ♫";
                 startVeritySong();
             } else {
                 instructions.innerHTML = "★ VERITY SKIN DEACTIVATED ★";
@@ -747,11 +782,11 @@
                 touchControls.classList.remove("hidden");
                 if (gameMode === 1) {
                     rightTouchSide.classList.add("hidden");
-                    instructions.innerHTML = "Left Controls: Touch Screen Buttons &nbsp;|&nbsp; Right: AI Bot";
+                    instructions.innerHTML = "Left Controls: Touch Screen Buttons &nbsp;|&nbsp; Right: CAtari AI";
                     pauseControlDetails.innerHTML = `
                         <li><strong>Input Mode:</strong> Mobile Touch Overlay</li>
                         <li><strong>Left Player:</strong> Use Left ▲/▼ Screen Buttons</li>
-                        <li><strong>Right Player:</strong> Controlled by Computer AI</li>
+                        <li><strong>Right Player:</strong> Controlled by CAtari AI Engine</li>
                     `;
                 } else {
                     rightTouchSide.classList.remove("hidden");
@@ -765,11 +800,11 @@
             } else {
                 touchControls.classList.add("hidden");
                 if (gameMode === 1) {
-                    instructions.innerHTML = "Left Paddle: W / S Keys &nbsp;|&nbsp; Right Paddle: AI Bot";
+                    instructions.innerHTML = "Left Paddle: W / S Keys &nbsp;|&nbsp; Right Paddle: CAtari AI Bot";
                     pauseControlDetails.innerHTML = `
                         <li><strong>Input Mode:</strong> Desktop Keyboard</li>
                         <li><strong>Left Player:</strong> Press 'W' (Up) and 'S' (Down)</li>
-                        <li><strong>Right Player:</strong> Controlled by Computer AI</li>
+                        <li><strong>Right Player:</strong> Controlled by CAtari AI Bot</li>
                     `;
                 } else {
                     instructions.innerHTML = "Left Paddle: W / S Keys &nbsp;|&nbsp; Right Paddle: UP / DOWN Arrows";
@@ -827,7 +862,7 @@
             touchControls.classList.add("hidden");
             menu.classList.remove("hidden");
             pauseTrigger.classList.add("hidden");
-            instructions.innerHTML = "Select a game mode to start playing!";
+            instructions.innerHTML = "CAtari Studios Engine initialized. Select a mode!";
         }
 
         function resetBall() {
@@ -908,6 +943,16 @@
             ctx.shadowBlur = 10;
             ctx.font = "60px monospace";
             ctx.fillText(text, x, y);
+        }
+
+        // Draw In-Game CRT Watermark
+        function drawWatermark(color) {
+            ctx.fillStyle = color;
+            ctx.shadowBlur = 0;
+            ctx.font = "11px monospace";
+            ctx.textAlign = "center";
+            ctx.fillText("CATARI STUDIOS", canvas.width / 2, canvas.height - 15);
+            ctx.textAlign = "start";
         }
 
         // Draw Goku Pixel Art Stance
@@ -1059,6 +1104,7 @@
             ctx.fillStyle = colors.bg;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+            drawWatermark(colors.dim);
             drawNet(colors.fg);
             drawText(playerScore, canvas.width / 4, 80, colors.fg);
             drawText(aiScore, 3 * canvas.width / 4 - 35, 80, colors.fg);
